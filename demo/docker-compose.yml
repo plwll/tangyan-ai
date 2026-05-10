@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  tangyan-demo:
+    build: .
+    container_name: tangyan-ai-demo
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+    restart: unless-stopped
+    labels:
+      - "com.tangyan-ai.product=堂燕AI Demo"
