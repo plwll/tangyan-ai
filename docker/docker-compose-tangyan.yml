@@ -1,0 +1,135 @@
+# 堂燕AI Docker Compose 配置
+# 叮咚软件科技（徐州）有限公司
+# 基于RAGFlow定制
+
+include:
+  - ./docker-compose-base.yml
+
+services:
+  tangyan-ai-cpu:
+    depends_on:
+      mysql:
+        condition: service_healthy
+    profiles:
+      - cpu
+    image: tangyan-ai/tangyan-ai:latest
+    container_name: tangyan-ai-server
+    command:
+      - --enable-adminserver
+    ports:
+      - ${SVR_WEB_HTTP_PORT}:80
+      - ${SVR_HTTP_PORT}:9380
+      - ${ADMIN_SVR_HTTP_PORT}:9381
+      - ${SVR_MCP_PORT}:9382
+      - ${GO_HTTP_PORT}:9384
+      - ${GO_ADMIN_PORT}:9383
+    volumes:
+      - ./tangyan-logs:/ragflow/logs
+      - ./service_conf.yaml.template:/ragflow/conf/service_conf.yaml.template
+      - ./entrypoint.sh:/ragflow/entrypoint.sh
+      - ../config/custom_dict.txt:/ragflow/config/custom_dict.txt
+    env_file:
+      - ./tangyan-ai.env
+    networks:
+      - tangyan-ai
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    labels:
+      - "com.tangyan-ai.product=堂燕AI"
+      - "com.tangyan-ai.company=叮咚软件科技（徐州）有限公司"
+
+  tangyan-ai-gpu:
+    depends_on:
+      mysql:
+        condition: service_healthy
+    profiles:
+      - gpu
+    image: tangyan-ai/tangyan-ai:latest-gpu
+    container_name: tangyan-ai-server-gpu
+    command:
+      - --enable-adminserver
+    ports:
+      - ${SVR_WEB_HTTP_PORT}:80
+      - ${SVR_HTTP_PORT}:9380
+      - ${ADMIN_SVR_HTTP_PORT}:9381
+      - ${SVR_MCP_PORT}:9382
+      - ${GO_HTTP_PORT}:9384
+      - ${GO_ADMIN_PORT}:9383
+    volumes:
+      - ./tangyan-logs:/ragflow/logs
+      - ./service_conf.yaml.template:/ragflow/conf/service_conf.yaml.template
+      - ./entrypoint.sh:/ragflow/entrypoint.sh
+      - ../config/custom_dict.txt:/ragflow/config/custom_dict.txt
+    env_file:
+      - ./tangyan-ai.env
+    networks:
+      - tangyan-ai
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    labels:
+      - "com.tangyan-ai.product=堂燕AI"
+      - "com.tangyan-ai.company=叮咚软件科技（徐州）有限公司"
+
+  mysql:
+    image: mysql:8.0
+    container_name: tangyan-ai-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - tangyan-ai
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  elasticsearch:
+    image: elasticsearch:8.11.3
+    container_name: tangyan-ai-es
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+    volumes:
+      - es-data:/usr/share/elasticsearch/data
+    networks:
+      - tangyan-ai
+
+  redis:
+    image: redis:7
+    container_name: tangyan-ai-redis
+    networks:
+      - tangyan-ai
+
+  minio:
+    image: minio/minio
+    container_name: tangyan-ai-minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_PASSWORD}
+    volumes:
+      - minio-data:/data
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    networks:
+      - tangyan-ai
+
+volumes:
+  mysql-data:
+  es-data:
+  minio-data:
+
+networks:
+  tangyan-ai:
+    driver: bridge

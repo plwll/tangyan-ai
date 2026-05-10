@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Node
+node_modules/
+.npm
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+docker/tangyan-logs/
+docker/nginx/
+
+# Env
+.env.local
+*.env.local
+
+# Logs
+*.log
+logs/
+
+# Models
+*.bin
+*.onnx
+*.pt
+*.pth
+
+# Data
+*.csv
+*.xlsx
+*.pdf
+
+# Secrets
+secrets.yaml
+credentials.json
