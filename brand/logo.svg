@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1E3A5F"/>
+      <stop offset="100%" style="stop-color:#2C5282"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#D4A843"/>
+      <stop offset="100%" style="stop-color:#E8C468"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 背景圆角矩形 -->
+  <rect x="4" y="4" width="112" height="112" rx="24" ry="24" fill="url(#bg)"/>
+
+  <!-- 燕子身体 - 简化几何风格 -->
+  <g transform="translate(60,48)">
+    <!-- 燕子身体 -->
+    <ellipse cx="0" cy="0" rx="18" ry="10" fill="url(#gold)" opacity="0.95"/>
+    <!-- 燕子头部 -->
+    <circle cx="14" cy="-6" r="7" fill="url(#gold)" opacity="0.95"/>
+    <!-- 燕子翅膀 - 左 -->
+    <path d="M-8,-4 Q-28,-22 -32,-8 Q-20,-14 -8,-2Z" fill="url(#gold)" opacity="0.8"/>
+    <!-- 燕子翅膀 - 右 -->
+    <path d="M8,-4 Q28,-22 32,-8 Q20,-14 8,-2Z" fill="url(#gold)" opacity="0.8"/>
+    <!-- 燕子尾羽 -->
+    <path d="M-16,2 Q-30,12 -28,4 Q-22,8 -14,2Z" fill="url(#gold)" opacity="0.7"/>
+    <path d="M-14,4 Q-26,18 -22,6 Q-18,10 -12,4Z" fill="url(#gold)" opacity="0.6"/>
+    <!-- 燕子眼睛 -->
+    <circle cx="17" cy="-7" r="1.5" fill="#1E3A5F"/>
+    <!-- 燕子嘴 -->
+    <path d="M20,-6 L24,-5 L20,-4Z" fill="#B8860B"/>
+  </g>
+
+  <!-- 书本 - 底部 -->
+  <g transform="translate(60,82)">
+    <path d="M-24,-4 L-24,12 Q0,8 24,12 L24,-4 Q0,0 -24,-4Z" fill="url(#gold)" opacity="0.3"/>
+    <path d="M-24,-4 Q0,0 24,-4" stroke="url(#gold)" stroke-width="1.5" fill="none" opacity="0.6"/>
+    <line x1="0" y1="-2" x2="0" y2="10" stroke="url(#gold)" stroke-width="1" opacity="0.4"/>
+  </g>
+
+  <!-- 品牌文字 -->
+  <text x="60" y="110" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="600" fill="white" opacity="0.9">堂燕AI</text>
+</svg>
