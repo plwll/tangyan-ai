@@ -1,8 +1,8 @@
 [project]
-name = "ragflow"
-version = "0.25.2"
-description = "[RAGFlow](https://ragflow.io/) is an open-source RAG (Retrieval-Augmented Generation) engine based on deep document understanding. It offers a streamlined RAG workflow for businesses of any scale, combining LLM (Large Language Models) to provide truthful question-answering capabilities, backed by well-founded citations from various complex formatted data."
-authors = [{ name = "Zhichang Yu", email = "yuzhichang@gmail.com" }]
+name = "tangyan-ai"
+version = "0.1.0"
+description = "堂燕AI — 企业级知识库平台，让企业文档开口说话。基于RAGFlow深度定制，专注中文文档解析与私有部署。"
+authors = [{ name = "叮咚软件科技（徐州）有限公司", email = "contact@tangyan.ai" }]
 license-files = ["LICENSE"]
 readme = "README.md"
 requires-python = ">=3.12,<3.15"

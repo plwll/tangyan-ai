@@ -69,9 +69,15 @@ setup_env() {
 
     # 生成随机密码
     MYSQL_PASSWORD=$(openssl rand -hex 16 2>/dev/null || date +%s | sha256sum | head -c 32)
+    ES_PASSWORD=$(openssl rand -hex 16 2>/dev/null || date +%s | sha256sum | head -c 32)
+    REDIS_PASSWORD=$(openssl rand -hex 16 2>/dev/null || date +%s | sha256sum | head -c 32)
+    MINIO_PASSWORD=$(openssl rand -hex 16 2>/dev/null || date +%s | sha256sum | head -c 32)
 
     # 更新密码
     sed -i "s/MYSQL_PASSWORD=.*/MYSQL_PASSWORD=$MYSQL_PASSWORD/" "$ENV_FILE"
+    sed -i "s/ES_PASSWORD=.*/ES_PASSWORD=$ES_PASSWORD/" "$ENV_FILE"
+    sed -i "s/REDIS_PASSWORD=.*/REDIS_PASSWORD=$REDIS_PASSWORD/" "$ENV_FILE"
+    sed -i "s/MINIO_PASSWORD=.*/MINIO_PASSWORD=$MINIO_PASSWORD/" "$ENV_FILE"
 
     echo -e "${GREEN}✓ 环境配置完成${NC}"
 }
@@ -94,8 +100,7 @@ start_services() {
     echo "API地址: http://localhost:9380"
     echo "管理后台: http://localhost:9381"
     echo ""
-    echo "默认管理员: admin / admin"
-    echo "请及时修改默认密码！"
+    echo "请及时修改默认管理员密码！"
     echo ""
 }
 

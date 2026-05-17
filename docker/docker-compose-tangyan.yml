@@ -2,9 +2,6 @@
 # 叮咚软件科技（徐州）有限公司
 # 基于RAGFlow定制
 
-include:
-  - ./docker-compose-base.yml
-
 services:
   tangyan-ai-cpu:
     depends_on:
@@ -98,7 +95,8 @@ services:
     container_name: tangyan-ai-es
     environment:
       - discovery.type=single-node
-      - xpack.security.enabled=false
+      - xpack.security.enabled=true
+      - ELASTIC_PASSWORD=${ES_PASSWORD:-changeme}
     volumes:
       - es-data:/usr/share/elasticsearch/data
     networks:
@@ -107,6 +105,7 @@ services:
   redis:
     image: redis:7
     container_name: tangyan-ai-redis
+    command: redis-server --requirepass ${REDIS_PASSWORD:-changeme}
     networks:
       - tangyan-ai
 
@@ -119,9 +118,10 @@ services:
       MINIO_ROOT_PASSWORD: ${MINIO_PASSWORD}
     volumes:
       - minio-data:/data
-    ports:
-      - "9000:9000"
-      - "9001:9001"
+    # MinIO端口仅在需要外部访问时取消注释
+    # ports:
+    #   - "9000:9000"
+    #   - "9001:9001"
     networks:
       - tangyan-ai
 

@@ -223,7 +223,8 @@ Response:
             }
 
             // 规范化文本
-            html += `<p><strong>规范化文本:</strong></p><pre>${data.normalized}</pre>`;
+            const escapedNorm = data.normalized.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+            html += `<p><strong>规范化文本:</strong></p><pre>${escapedNorm}</pre>`;
 
             document.getElementById('result').innerHTML = html;
             document.getElementById('result').style.display = 'block';
